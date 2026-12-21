@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Frameset</title>
+</head>
+
+<frameset rows="100, *, 50" frameborder="1" border="1" framespacing="0">
+    <!-- header -->
+    <frame src="header.html">
+
+    <!-- sidebar & content -->
+    <frameset cols="25%, 75%">
+        <frame src="sidebar.html" name="menuframe">
+        <frame src="main.html" name="showframe">
+    </frameset>
+
+    <!-- footer -->
+    <frame src="footer.html">
+</frameset>
+
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Form Penilaian Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        input {
+            display: block;
+            margin: 6px 0 14px;
+            padding: 6px;
+        }
+
+        button {
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+
+        #hasil {
+            font-weight: bold;
+            margin-top: 16px;
+        }
+
+        .lulus {
+            color: #1a7f37;
+        }
+
+        .gagal {
+            color: #c62828;
+        }
+
+        .error {
+            color: #c62828;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <label for="nama">Nama Mahasiswa</label>
+    <input type="text" id="nama">
+
+    <label for="nilai">Nilai (0-100)</label>
+    <input type="number" id="nilai" min="0" max="100">
+
+    <button id="btnProses">Proses Nilai</button>
+    <button id="btnReset" type="button">Reset</button>
+
+    <p id="hasil"></p>
+
+    <script>
+        function tentukanStatus(nilai) {
+            if (nilai >= 60) {
+                return "Lulus";
+            }
+            return "Tidak Lulus";
+        }
+
+        // Tambahan: menentukan grade huruf
+        function tentukanGrade(nilai) {
+            if (nilai >= 85) return "A";
+            if (nilai >= 70) return "B";
+            if (nilai >= 60) return "C";
+            if (nilai >= 50) return "D";
+            return "E";
+        }
+
+        const inputNama = document.getElementById("nama");
+        const inputNilai = document.getElementById("nilai");
+        const hasil = document.getElementById("hasil");
+
+        function tampilkan(teks, kelas) {
+            hasil.textContent = teks;
+            hasil.className = kelas || "";
+        }
+
+        function proses() {
+            const nama = inputNama.value.trim();
+            const nilaiTeks = inputNilai.value.trim();
+
+            if (nama === "") {
+                tampilkan("Nama wajib diisi", "error");
+                return;
+            }
+            if (nilaiTeks === "") {
+                tampilkan("Nilai wajib diisi", "error");
+                return;
+            }
+
+            const nilai = Number(nilaiTeks);
+            if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+                tampilkan("Nilai harus 0–100", "error");
+                return;
+            }
+
+            const status = tentukanStatus(nilai);
+            tampilkan(
+                nama + " — " + nilai + " — Grade " + tentukanGrade(nilai) + " — " + status,
+                status === "Lulus" ? "lulus" : "gagal"
+            );
+        }
+
+        document.getElementById("btnProses").addEventListener("click", proses);
+
+        // Tambahan: tekan Enter untuk memproses
+        [inputNama, inputNilai].forEach(function (el) {
+            el.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") proses();
+            });
+        });
+
+        // Tambahan: tombol reset
+        document.getElementById("btnReset").addEventListener("click", function () {
+            inputNama.value = "";
+            inputNilai.value = "";
+            tampilkan("");
+            inputNama.focus();
+        });
+    </script>
+</body>
+
+</html>

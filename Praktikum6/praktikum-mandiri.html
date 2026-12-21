@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Praktikum Mandiri - Pengolah Nilai Mahasiswa</title>
+</head>
+
+<body>
+    <h2>Pengolah Nilai Mahasiswa</h2>
+    <p>Lihat hasil melalui Console (F12).</p>
+    <script>
+        const namaMahasiswa = "Ijal";
+        const nilaiTugas = 80;
+        const nilaiUTS = 70;
+        const nilaiUAS = 90;
+
+        const nilaiAkhir = nilaiTugas * 0.30 + nilaiUTS * 0.30 + nilaiUAS * 0.40;
+
+
+        let status;
+        if (nilaiAkhir >= 60) {
+            status = "LULUS";
+        } else {
+            status = "TIDAK LULUS";
+        }
+
+        console.log("Nama mahasiswa:", namaMahasiswa);
+        console.log("Nilai akhir:", nilaiAkhir);  
+        console.log("Status kelulusan:", status);  
+    </script>
+</body>
+
+</html>
